@@ -29,15 +29,26 @@ for await (const block of blocks) {
 
   console.log(`Block ${blockCount}:`);
 
+  /*
   console.log({
-  stringTableSize: block.stringtable.length,
-  groupCount: block.primitivegroup.length,
-  firstGroup: {
-    nodes: block.primitivegroup[0].nodes.length,
-    ways: block.primitivegroup[0].ways.length,
-    relations: block.primitivegroup[0].relations.length,
-    dense: block.primitivegroup[0].dense,
-  },
+    stringTableSize: block.stringtable.length,
+    groupCount: block.primitivegroup.length,
+    firstGroup: {
+      nodes: block.primitivegroup[0].nodes.length,
+      ways: block.primitivegroup[0].ways.length,
+      relations: block.primitivegroup[0].relations.length,
+      dense: block.primitivegroup[0].dense,
+    },
+  });*/
+
+  const dense = block.primitivegroup[0].dense;
+
+console.log({
+  nodeCount: dense.id.length,
+  idSample: dense.id.slice(0, 10),
+  latSample: dense.lat.slice(0, 10),
+  lonSample: dense.lon.slice(0, 10),
+  keysValsSample: dense.keys_vals.slice(0, 30),
 });
 
   if (blockCount >= 3) {
