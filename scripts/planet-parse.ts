@@ -1,3 +1,21 @@
 import { readOsmPbf } from "@osmix/pbf";
 
-console.log(readOsmPbf.toString());
+const PLANET_URL =
+  "https://osm-planet-eu-central-1.s3.eu-central-1.amazonaws.com/planet/pbf/2026/planet-261228.osm.pbf";
+
+console.log("🌍 NSI Collector - PBF Parsing Test");
+console.log("Connecting to S3...");
+
+const response = await fetch(PLANET_URL);
+
+if (!response.ok || !response.body) {
+  throw new Error(`S3 request failed: ${response.status}`);
+}
+
+console.log(`HTTP Status: ${response.status}`);
+console.log("Reading PBF header...");
+
+const { header, blocks } = await readOsmPbf(response.body);
+
+console.log("PBF header successfully decoded!");
+console.log(header);
