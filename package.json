@@ -18,6 +18,6 @@
   "scripts": {
     "checks": "bun checks:check && bun checks:lint",
     "checks:check": "bun check --no-script",
-    "checks:lint": "bun lint",
+    "checks:lint": "bun lint"
   }
 }
