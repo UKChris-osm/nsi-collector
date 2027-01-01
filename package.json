@@ -1,24 +1,23 @@
 {
-  "name": "@ideditor/nsi-collector",
-  "version": "1.0.20250817",
-  "license": "ISC",
-  "repository": "github:ideditor/nsi-collector",
-  "description": "Scripts to collect names for the name-suggestion-index project.",
+  "name": "@UKChris-osm/nsi-collector",
+  "version": "2",
+  "license": "BSD-3-Clause",
+  "repository": "github:UKChris-osm/nsi-collector",
+  "description": "TypeScripts to collect names for the name-suggestion-index project.",
   "contributors": [
     "Bryan Housel <bhousel@gmail.com> (https://github.com/bhousel)",
-    "Tim Smith <tim@mondoo.com> (https://github.com/tas50)"
+    "Tim Smith <tim@mondoo.com> (https://github.com/tas50)",
+    "UKChris-osm (https://github.com/UKChris-osm)"
   ],
-  "devDependencies": {
-    "chalk": "4.1.2",
-    "json-stringify-pretty-compact": "^4.0.0",
-    "locale-compare": "1.0.0",
-    "osmium": "0.5.7",
-    "shelljs": "^0.8.5"
-  },
   "scripts": {
-    "version": "node bump_version.js"
+    "checks": "bun checks:check && bun checks:lint",
+    "checks:check": "bun check --no-script",
+    "checks:lint": "bun lint",
   },
   "publishConfig": {
     "access": "public"
+  },
+    "engines": {
+    "bun": ">=1.5.0"
   }
 }
