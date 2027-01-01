@@ -1,5 +1,3 @@
-import * as Pbf from "@osmix/pbf";
+import { readOsmPbf } from "@osmix/pbf";
 
-console.log("NSI Collector - PBF Parsing Test");
-console.log("PBF module loaded successfully!");
-console.log(Pbf);
+console.log(readOsmPbf.toString());
