@@ -48,8 +48,10 @@ for await (const block of blocks) {
     latOffset: block.lat_offset,
     lonOffset: block.lon_offset,
 
-    stringTableSize: block.stringtable.s.length,
-    stringTableSample: block.stringtable.s.slice(0, 40),
+    stringTableSize: block.stringtable.length,
+    stringTableSample: block.stringtable
+      .slice(0, 40)
+      .map((value) => new TextDecoder().decode(value)),
 
     firstNodeData: {
       id: dense.id.slice(0, 5),
