@@ -8,10 +8,28 @@
  * No files are written to disk.
  */
 
-const PLANET_URL =
-  "https://osm-planet-eu-central-1.s3.eu-central-1.amazonaws.com/planet/pbf/2026/planet-261228.osm.pbf";
+const DEFAULT_CONNECTION_COUNT = 1;
 
-const CONNECTION_COUNT = 2;
+function getConnectionCount(): number {
+  const argument = process.argv.find(
+    (arg) => arg.startsWith("--connections=") ||
+             arg.startsWith("-c="),
+  );
+
+  if (!argument) return DEFAULT_CONNECTION_COUNT;
+
+  const value = Number(argument.split("=")[1]);
+
+  if (!Number.isInteger(value) || value < 1) {
+    throw new Error("Connection count must be a positive integer.");
+  }
+
+  return value;
+}
+
+const PLANET_URL = "https://osm-planet-eu-central-1.s3.eu-central-1.amazonaws.com/planet/pbf/2026/planet-261228.osm.pbf";
+
+const CONNECTION_COUNT = getConnectionCount();
 const TEST_DURATION_MS = 60000;
 
 if (!Number.isInteger(CONNECTION_COUNT) || CONNECTION_COUNT < 1) {
