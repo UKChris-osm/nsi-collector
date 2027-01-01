@@ -118,4 +118,49 @@ async function main(): Promise<void> {
 
 await main();
 
+// Inspect latest planet file without downloading it
+console.log("\n🔍 Inspecting latest planet file...");
+
+const planetUrl =
+  "https://osm-planet-eu-central-1.s3.eu-central-1.amazonaws.com/planet/pbf/2026/planet-261228.osm.pbf";
+
+const headStart = performance.now();
+
+const headResponse = await fetch(planetUrl, {
+  method: "HEAD",
+});
+
+const headTime = ((performance.now() - headStart) / 1000).toFixed(2);
+
+console.log(`\nHEAD HTTP Status: ${headResponse.status}`);
+console.log(`Response Time: ${headTime}s`);
+
+if (headResponse.ok) {
+  const headers = [
+    ["Content-Length", headResponse.headers.get("content-length")],
+    ["Content-Type", headResponse.headers.get("content-type")],
+    ["Last-Modified", headResponse.headers.get("last-modified")],
+    ["ETag", headResponse.headers.get("etag")],
+    ["Accept-Ranges", headResponse.headers.get("accept-ranges")],
+  ];
+
+  console.log("\nObject Metadata:");
+
+  for (const [name, value] of headers) {
+    console.log(`  ${name}: ${value ?? "Not provided"}`);
+  }
+
+  const size = Number(headResponse.headers.get("content-length"));
+
+  if (size > 0) {
+    console.log(
+      `\nObject Size: ${(size / 1_000_000_000).toFixed(2)} GB`,
+    );
+  }
+
+  console.log("\n✅ HEAD request completed. No planet data downloaded.");
+} else {
+  console.log("\n❌ Unable to inspect planet object.");
+}
+
 export {};
