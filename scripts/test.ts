@@ -1,3 +1,3 @@
-import { readOsmPrimitiveBlock } from "@osmix/pbf";
+import { createOsmEntityCounter } from "@osmix/pbf";
 
-console.log(readOsmPrimitiveBlock.toString());
+console.log(createOsmEntityCounter.toString());
