@@ -11,7 +11,7 @@
 const PLANET_URL =
   "https://osm-planet-eu-central-1.s3.eu-central-1.amazonaws.com/planet/pbf/2026/planet-261228.osm.pbf";
 
-const TEST_DURATION_MS = 5000;
+const TEST_DURATION_MS = 60000;
 
 console.log("🌍 NSI Collector - Planet Streaming Test");
 console.log("\nSource:", PLANET_URL);
