@@ -20,6 +20,7 @@
     "checks": "bun checks:check && bun checks:lint",
     "checks:check": "bun check --no-script",
     "checks:lint": "bun lint",
-    "planet:source": "bun run scripts/planet-source.ts"
+    "planet:source": "bun run scripts/planet-source.ts",
+    "planet:fetch": "bun run scripts/planet-fetch.ts"
   }
 }
