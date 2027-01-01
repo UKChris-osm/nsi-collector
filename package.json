@@ -23,6 +23,7 @@
     "planet:source": "bun run scripts/planet-source.ts",
     "planet:fetch": "bun run scripts/planet-fetch.ts",
     "planet:parse": "bun run scripts/planet-parse.ts",
+    "planet:decode": "bun run scripts/planet-decode.ts",
     "test": "bun run scripts/test.ts"
   }
 }
