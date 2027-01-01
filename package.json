@@ -1,7 +1,7 @@
 {
   "name": "@UKChris-osm/nsi-collector",
   "version": "2",
-  "license": "BSD-3-Clause",
+  "license": "ISC",
   "repository": "github:UKChris-osm/nsi-collector",
   "description": "TypeScripts to collect names for the name-suggestion-index project.",
   "contributors": [
