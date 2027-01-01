@@ -9,15 +9,15 @@
     "Tim Smith <tim@mondoo.com> (https://github.com/tas50)",
     "UKChris-osm (https://github.com/UKChris-osm)"
   ],
+  "devDependencies": {
+    "@types/bun": "1.5.0"
+  },
+  "engines": {
+    "bun": ">=1.5.0"
+  },
   "scripts": {
     "checks": "bun checks:check && bun checks:lint",
     "checks:check": "bun check --no-script",
     "checks:lint": "bun lint",
-  },
-  "publishConfig": {
-    "access": "public"
-  },
-    "engines": {
-    "bun": ">=1.5.0"
   }
 }
