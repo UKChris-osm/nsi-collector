@@ -14,7 +14,7 @@ const BUCKET_URL = new URL(`https://${BUCKET}.s3.${REGION}.amazonaws.com/`);
 
 BUCKET_URL.searchParams.set("list-type", "2");
 BUCKET_URL.searchParams.set("delimiter", "/");
-BUCKET_URL.searchParams.set("max-keys", "20");
+BUCKET_URL.searchParams.set("max-keys", "1000");
 BUCKET_URL.searchParams.set("prefix", "planet/pbf/2026/");
 
 function decodeXml(value: string): string {
