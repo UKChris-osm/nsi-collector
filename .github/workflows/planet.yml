@@ -1,10 +1,10 @@
-name: 2 - Planet Source
+name: 2 - Planet
 
 on:
   workflow_dispatch:
 
 jobs:
-  Run-Planet-Source:
+  Run-Planet:
     runs-on: ubuntu-slim
 
     steps:
@@ -17,5 +17,5 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      - name: Planet Source
-        run: bun run planet:source
+      - name: Planet
+        run: bun run planet
