@@ -1,4 +1,3 @@
-
 #!/usr/bin/env bun
 
 /**
@@ -11,9 +10,7 @@
 const BUCKET = "osm-planet-eu-central-1";
 const REGION = "eu-central-1";
 
-const URL = new URL(
-  `https://${BUCKET}.s3.${REGION}.amazonaws.com/`
-);
+const URL = new URL(`https://${BUCKET}.s3.${REGION}.amazonaws.com/`);
 
 URL.searchParams.set("list-type", "2");
 URL.searchParams.set("delimiter", "/");
