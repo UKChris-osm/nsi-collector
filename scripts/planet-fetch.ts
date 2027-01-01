@@ -19,8 +19,6 @@ console.log("Test duration:", TEST_DURATION_MS / 1000, "seconds");
 
 console.log("\nConnecting to AWS...");
 
-const startTime = performance.now();
-
 const response = await fetch(PLANET_URL);
 
 if (!response.ok || !response.body) {
