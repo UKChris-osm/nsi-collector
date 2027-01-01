@@ -28,7 +28,17 @@ for await (const block of blocks) {
   blockCount++;
 
   console.log(`Block ${blockCount}:`);
-  console.log(block);
+
+  console.log({
+  stringTableSize: block.stringtable.length,
+  groupCount: block.primitivegroup.length,
+  firstGroup: {
+    nodes: block.primitivegroup[0].nodes.length,
+    ways: block.primitivegroup[0].ways.length,
+    relations: block.primitivegroup[0].relations.length,
+    dense: block.primitivegroup[0].dense,
+  },
+});
 
   if (blockCount >= 3) {
     break;
