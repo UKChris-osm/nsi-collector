@@ -22,6 +22,7 @@
     "planet": "bun planet:source && bun planet:fetch && bun planet:parse",
     "planet:source": "bun run scripts/planet-source.ts",
     "planet:fetch": "bun run scripts/planet-fetch.ts",
+    "planet:fetch-multi": "bun run scripts/planet-fetch-multi.ts",
     "planet:parse": "bun run scripts/planet-parse.ts",
     "test": "bun run scripts/test.ts"
   }
