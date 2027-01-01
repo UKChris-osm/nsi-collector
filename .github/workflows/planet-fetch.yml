@@ -1,11 +1,11 @@
-name: 2-2-1 - Planet Fetch Single
+name: 2-2 - Planet Fetch
 
 on:
   workflow_dispatch:
 
 jobs:
-  Run-Planet-Fetch-Single:
-    runs-on: ubuntu-latest
+  Run-Planet-Fetch:
+    runs-on: ubuntu-slim
 
     steps:
       - name: Checkout repository
@@ -17,5 +17,5 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      - name: Planet Fetch Single
+      - name: Planet Fetch
         run: bun run planet:fetch
