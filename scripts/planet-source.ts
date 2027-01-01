@@ -10,11 +10,11 @@
 const BUCKET = "osm-planet-eu-central-1";
 const REGION = "eu-central-1";
 
-const URL = new URL(`https://${BUCKET}.s3.${REGION}.amazonaws.com/`);
+const BUCKET_URL = new URL(`https://${BUCKET}.s3.${REGION}.amazonaws.com/`);
 
-URL.searchParams.set("list-type", "2");
-URL.searchParams.set("delimiter", "/");
-URL.searchParams.set("max-keys", "20");
+BUCKET_URL.searchParams.set("list-type", "2");
+BUCKET_URL.searchParams.set("delimiter", "/");
+BUCKET_URL.searchParams.set("max-keys", "20");
 
 function decodeXml(value: string): string {
   return value
@@ -36,7 +36,7 @@ async function main(): Promise<void> {
   const started = performance.now();
 
   try {
-    const response = await fetch(URL, {
+    const response = await fetch(BUCKET_URL, {
       signal: AbortSignal.timeout(15_000),
     });
 
@@ -116,3 +116,5 @@ async function main(): Promise<void> {
 }
 
 await main();
+
+export {};
