@@ -163,4 +163,39 @@ if (headResponse.ok) {
   console.log("\n❌ Unable to inspect planet object.");
 }
 
+// Test partial content retrieval (first 1 KB only)
+console.log("\n🧪 Testing partial content retrieval...");
+
+const rangeStart = performance.now();
+
+const rangeResponse = await fetch(planetUrl, {
+  headers: {
+    Range: "bytes=0-1023",
+  },
+});
+
+const rangeTime = ((performance.now() - rangeStart) / 1000).toFixed(2);
+
+console.log(`\nRange HTTP Status: ${rangeResponse.status}`);
+console.log(`Response Time: ${rangeTime}s`);
+
+if (rangeResponse.status === 206) {
+  const contentRange = rangeResponse.headers.get("content-range");
+  const contentLength = rangeResponse.headers.get("content-length");
+
+  const data = await rangeResponse.arrayBuffer();
+
+  console.log(`Content-Range: ${contentRange}`);
+  console.log(`Content-Length: ${contentLength}`);
+  console.log(`Bytes received: ${data.byteLength}`);
+
+  console.log("\n✅ Partial content retrieval successful!");
+  console.log("Only 1 KB requested. No full planet download.");
+} else {
+  await rangeResponse.body?.cancel();
+
+  console.log("\n❌ Server did not return HTTP 206.");
+  console.log("Response body cancelled without downloading it.");
+}
+
 export {};
