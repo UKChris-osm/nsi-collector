@@ -11,7 +11,7 @@
 const PLANET_URL =
   "https://osm-planet-eu-central-1.s3.eu-central-1.amazonaws.com/planet/pbf/2026/planet-261228.osm.pbf";
 
-const CONNECTION_COUNT = 8;
+const CONNECTION_COUNT = 16;
 const TEST_DURATION_MS = 60000;
 
 if (!Number.isInteger(CONNECTION_COUNT) || CONNECTION_COUNT < 1) {
