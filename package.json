@@ -21,7 +21,7 @@
     "checks:lint": "bun lint",
     "planet": "bun planet:source && bun planet:fetch && bun planet:parse",
     "planet:source": "bun run scripts/planet-source.ts",
-    "planet:fetch": "bun run scripts/planet-fetch.ts"
-    "planet:fetch": "bun run scripts/planet-parse.ts"
+    "planet:fetch": "bun run scripts/planet-fetch.ts",
+    "planet:parse": "bun run scripts/planet-parse.ts"
   }
 }
