@@ -3,10 +3,8 @@
   "version": "2",
   "license": "ISC",
   "repository": "github:UKChris-osm/nsi-collector",
-  "description": "TypeScripts to collect names for the name-suggestion-index project.",
+  "description": "TypeScript powered NSI Collector to collect data for the name-suggestion-index project.",
   "contributors": [
-    "Bryan Housel <bhousel@gmail.com> (https://github.com/bhousel)",
-    "Tim Smith <tim@mondoo.com> (https://github.com/tas50)",
     "UKChris-osm (https://github.com/UKChris-osm)"
   ],
   "devDependencies": {
@@ -20,6 +18,7 @@
     "checks": "bun checks:check && bun checks:lint",
     "checks:check": "bun check --no-script",
     "checks:lint": "bun lint",
+    "planet" "bun planet:source && bun planet:fetch",
     "planet:source": "bun run scripts/planet-source.ts",
     "planet:fetch": "bun run scripts/planet-fetch.ts"
   }
