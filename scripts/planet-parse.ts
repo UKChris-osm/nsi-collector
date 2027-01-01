@@ -19,3 +19,20 @@ const { header, blocks } = await readOsmPbf(response.body);
 
 console.log("PBF header successfully decoded!");
 console.log(header);
+
+console.log("Reading first PBF blocks...");
+
+let blockCount = 0;
+
+for await (const block of blocks) {
+  blockCount++;
+
+  console.log(`Block ${blockCount}:`);
+  console.log(block);
+
+  if (blockCount >= 3) {
+    break;
+  }
+}
+
+console.log("PBF block test completed!");
