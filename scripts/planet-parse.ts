@@ -43,13 +43,17 @@ for await (const block of blocks) {
 
   const dense = block.primitivegroup[0].dense;
 
-console.log({
-  nodeCount: dense.id.length,
-  idSample: dense.id.slice(0, 10),
-  latSample: dense.lat.slice(0, 10),
-  lonSample: dense.lon.slice(0, 10),
-  keysValsSample: dense.keys_vals.slice(0, 30),
-});
+  if (!dense) {
+    continue;
+  }
+
+  console.log({
+    nodeCount: dense.id.length,
+    idSample: dense.id.slice(0, 10),
+    latSample: dense.lat.slice(0, 10),
+    lonSample: dense.lon.slice(0, 10),
+    keysValsSample: dense.keys_vals.slice(0, 30),
+  });
 
   if (blockCount >= 3) {
     break;
