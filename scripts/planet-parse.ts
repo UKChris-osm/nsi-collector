@@ -55,7 +55,7 @@ for await (const block of blocks) {
     keysValsSample: dense.keys_vals.slice(0, 30),
   });
 
-  if (blockCount >= 3) {
+  if (blockCount >= 10) {
     break;
   }
 }
