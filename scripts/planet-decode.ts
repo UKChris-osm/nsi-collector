@@ -114,14 +114,14 @@ for await (const block of blocks) {
     });
   }
 
-  console.log({
+  console.log(JSON.stringify({
     granularity,
     latOffset,
     lonOffset,
     stringTableSize: stringTable.length,
     decodedNodeCount: nodes.length,
     nodes,
-  });
+  }, null, 2));
 
   decoded = true;
   break;
