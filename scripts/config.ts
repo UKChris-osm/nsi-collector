@@ -5,6 +5,4 @@ export const THRESHOLDS: Record<string, number> = {
   networks: 10,
 };
 
-export const PLANET_URL: Record<string, string> = {
-  "https://osm-planet-eu-central-1.s3.eu-central-1.amazonaws.com/planet/pbf/2026/planet-261228.osm.pbf";
-};
+export const PLANET_URL: string = "https://osm-planet-eu-central-1.s3.eu-central-1.amazonaws.com/planet/pbf/2026/planet-261228.osm.pbf";
