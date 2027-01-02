@@ -1,12 +1,7 @@
-
-import {
-  readOsmPbf,
-  type OsmPbfBlock,
-} from "@osmix/pbf";
-
+import { readOsmPbf, type OsmPbfBlock,} from "@osmix/pbf";
 import { PLANET_URL } from "./config";
 
-const NODE_LIMIT = 5;
+const NODE_LIMIT = 1000;
 const WAY_LIMIT = 5;
 const RELATION_LIMIT = 5;
 const REFERENCE_LIMIT = 20;
