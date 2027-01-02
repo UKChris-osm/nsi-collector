@@ -356,6 +356,21 @@ for await (const block of blocks) {
     samples,
   );
 
+  // ----------------------------------------
+  // Progress reporting
+  // ----------------------------------------
+
+  if (blockCount % 100 === 0) {
+    console.log(
+      `Inspected ${blockCount} blocks...`,
+      {
+        nodes: samples.nodes.length,
+        ways: samples.ways.length,
+        relations: samples.relations.length,
+      },
+    );
+  }
+
   // Stop as soon as we have enough examples
   // of all three entity types.
   if (
