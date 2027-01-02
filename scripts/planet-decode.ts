@@ -4,6 +4,8 @@ import { readOsmPbf } from "@osmix/pbf";
 const PLANET_URL =
   "https://osm-planet-eu-central-1.s3.eu-central-1.amazonaws.com/planet/pbf/2026/planet-261228.osm.pbf";
 
+const NODE_LIMIT = 5;
+
 console.log("🌍 NSI Collector - PBF Decoding Test");
 console.log("Connecting to S3...");
 
@@ -21,7 +23,9 @@ const { header, blocks } = await readOsmPbf(response.body);
 console.log("PBF header successfully decoded!");
 console.log(header);
 
-console.log("Looking for the first DenseNodes block...");
+console.log("Looking for DenseNodes...");
+
+const decoder = new TextDecoder();
 
 let blockCount = 0;
 let decoded = false;
@@ -39,26 +43,84 @@ for await (const block of blocks) {
 
   const dense = group.dense;
 
+  // Osmix uses 10,000,000 as the default granularity.
+  const granularity = block.granularity ?? 10_000_000;
+
+  // Offsets are already represented in degrees by Osmix.
+  const latOffset = block.lat_offset ?? 0;
+  const lonOffset = block.lon_offset ?? 0;
+
+  // Decode the block-local string table.
+  const stringTable = block.stringtable.map(
+    (value) => decoder.decode(value),
+  );
+
   console.log(`Found DenseNodes in block ${blockCount}`);
+  console.log(`Decoding first ${NODE_LIMIT} nodes...`);
+
+  let id = 0;
+  let lat = 0;
+  let lon = 0;
+  let tagIndex = 0;
+
+  const nodes = [];
+
+  for (
+    let i = 0;
+    i < Math.min(NODE_LIMIT, dense.id.length);
+    i++
+  ) {
+    // Reconstruct delta-encoded values.
+    id += dense.id[i];
+    lat += dense.lat[i];
+    lon += dense.lon[i];
+
+    // Convert coordinates into decimal degrees.
+    const latitude = latOffset + lat / granularity;
+    const longitude = lonOffset + lon / granularity;
+
+    // Decode this node's tags.
+    const tags: Record<string, string> = {};
+
+    while (
+      tagIndex < dense.keys_vals.length &&
+      dense.keys_vals[tagIndex] !== 0
+    ) {
+      const keyIndex = dense.keys_vals[tagIndex++];
+      const valueIndex = dense.keys_vals[tagIndex++];
+
+      const key = stringTable[keyIndex];
+      const value = stringTable[valueIndex];
+
+      if (key === undefined || value === undefined) {
+        throw new Error(
+          `Invalid string table reference in node ${id}`,
+        );
+      }
+
+      tags[key] = value;
+    }
+
+    // Skip the zero separator between nodes.
+    if (tagIndex < dense.keys_vals.length) {
+      tagIndex++;
+    }
+
+    nodes.push({
+      id,
+      latitude,
+      longitude,
+      tags,
+    });
+  }
 
   console.log({
-    nodeCount: dense.id.length,
-
-    granularity: block.granularity,
-    latOffset: block.lat_offset,
-    lonOffset: block.lon_offset,
-
-    stringTableSize: block.stringtable.length,
-    stringTableSample: block.stringtable
-      .slice(0, 40)
-      .map((value) => new TextDecoder().decode(value)),
-
-    firstNodeData: {
-      id: dense.id.slice(0, 5),
-      lat: dense.lat.slice(0, 5),
-      lon: dense.lon.slice(0, 5),
-      keysVals: dense.keys_vals.slice(0, 40),
-    },
+    granularity,
+    latOffset,
+    lonOffset,
+    stringTableSize: stringTable.length,
+    decodedNodeCount: nodes.length,
+    nodes,
   });
 
   decoded = true;
